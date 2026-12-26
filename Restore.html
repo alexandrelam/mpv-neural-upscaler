@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT for viewer code. See THIRD_PARTY.md for the film crops. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restore 1× · 1080p comparison</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101416;color:#eef3f6;max-width:1080px;padding:32px 24px;margin:auto;font:16px/1.5 system-ui,sans-serif}
+h1{font-size:clamp(28px,4vw,46px);font-weight:550;letter-spacing:-.04em;margin:4px 0}
+small{font-size:12px;letter-spacing:1.6px;font-weight:650;color:#99dfce}
+header,section,nav,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{justify-content:flex-start;gap:6px;margin:18px 0}
+p,footer{color:#bbc4ca;font-size:15px;margin:6px 0}
+a{color:#99dfce}footer{margin-top:24px;padding-top:14px;border-top:1px solid #34383d;font-size:13px}
+button,select{border:1px solid #49515a;border-radius:6px;font:inherit;font-size:14px;background:#1a1e23;color:inherit;padding:8px 12px;cursor:pointer}
+button:hover,select:hover{border-color:#99dfce}
+button[aria-pressed=true]{background:#99dfce;color:#102721;border-color:#99dfce}
+label{display:flex;gap:10px;align-items:center;font-size:14px}
+#stage{width:100%;position:relative;overflow:hidden;aspect-ratio:16/9;cursor:ew-resize;touch-action:none;background:#050709;border-radius:5px;margin-top:14px}
+#stage img,#front{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;user-select:none;image-rendering:pixelated}
+#front{clip-path:inset(0 50% 0 0)}
+#line{position:absolute;height:100%;width:2px;left:50%;background:white;box-shadow:0 0 3px #111}
+#line:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);padding:3px 8px;border-radius:6px;background:white;color:#111;font-size:18px}
+input{width:100%;accent-color:#99dfce;margin:13px 0}
+.tools button{flex:1}
+#note{margin-top:16px}#pos{font-variant-numeric:tabular-nums;color:#99dfce;font-size:13px}
+@media(max-width:620px){body{padding:18px 10px}button,select{font-size:13px;padding:6px}.tools{gap:4px}}
+</style>
+<small>RESTORE 1× &nbsp; / &nbsp; 1920 × 1080</small>
+<header><h1>Compression cleanup</h1><button id="zoom">Zoom in</button></header>
+<p>Drag across the same paused frame. The left side shows the untreated encode. The right side starts with Restore 1×.</p>
+<nav id="scenes" aria-label="Scenes"></nav>
+<section>
+<label>Input <select id="rate"><option value="750">H.264 · 0.76 Mbps</option><option value="1400">H.264 · 1.41 Mbps</option></select></label>
+<span id="pos"></span>
+<label>Compare with <select id="mode"><option value="restore">Restore 1×</option><option value="ref">Source before re-encode</option><option value="deblock">FFmpeg deblock</option><option value="diff">Change ×12</option></select></label>
+</section>
+<div id="stage"><img id="after" alt="Processed frame"><div id="front"><img id="before" alt="Untreated H.264 frame"></div><div id="line"></div></div>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="Image split">
+<div class="tools"><button id="left">Before</button><button id="middle">Split</button><button id="right">Restore 1×</button></div>
+<p id="note"></p>
+<footer>Film excerpts from <a href="https://mango.blender.org/">Tears of Steel</a> © Blender Foundation / mango.blender.org, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cropped from mpv window captures. All views use the same pixel enlargement. The source is already compressed. Rates are averages over the 45-second test. <a href="Compare.html">Compare 2× upscaling →</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+const scenes=[['Newsprint',24],['Portrait',6],['Rooflines',14],['Ropes',21],['Smoke',33],['Close-up',37]]
+const stage=$('stage'),rate=$('rate'),mode=$('mode'),split=$('split')
+let index=0,zoom=false
+function show(){
+  const prefix='crops/restore/'+index+'-'
+  $('before').src=prefix+rate.value+'-input.png'
+  $('after').src=prefix+(mode.value==='ref'?'ref':rate.value+'-'+mode.value)+'.png'
+  $('right').textContent=$('after').alt=mode.selectedOptions[0].text
+  $('pos').textContent='00:'+scenes[index][1].toString().padStart(2,'0')+'  ·  640 × 360 crop'
+  $('note').textContent=({restore:'Look at edges, fine texture and flat backgrounds. Use Before and Restore 1× to flip between the full crops.',ref:'This is the VP8 source before the extra H.264 compression. It is the reference used to score the film scenes.',deblock:'A conventional weak deblocking filter applied to 8 × 8 blocks in mpv.',diff:'Amplified brightness correction only. Gray means unchanged. Lighter and darker areas show the direction of the correction, which can include display dithering.'})[mode.value]
+  Array.from($('scenes').children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)))
+}
+scenes.forEach(([name],i)=>{
+  const b=document.createElement('button')
+  b.textContent=name
+  b.onclick=()=>{index=i;show()}
+  $('scenes').append(b)
+})
+function move(p){
+  split.value=p
+  $('front').style.clipPath='inset(0 '+(100-split.value)+'% 0 0)'
+  $('line').style.left=split.value+'%'
+  $('line').hidden=+split.value===0||+split.value===100
+}
+function drag(e){const r=stage.getBoundingClientRect();move(100*(e.clientX-r.left)/r.width)}
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);drag(e)}
+stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))drag(e)}
+split.oninput=()=>move(split.value)
+$('left').onclick=()=>move(100)
+$('middle').onclick=()=>move(50)
+$('right').onclick=()=>move(0)
+$('zoom').onclick=()=>{
+  zoom=!zoom
+  for(const im of document.images) im.style.transform=zoom?'scale(2)':'none'
+  $('zoom').textContent=zoom?'Fit crop':'Zoom in'
+}
+mode.onchange=rate.onchange=show
+show()
+</script>
+</html>

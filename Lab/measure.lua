@@ -12,7 +12,7 @@ local function update()
     for _,p in ipairs(passes.fresh or {}) do
         total=total+p.avg/1e6
         n=n+1
-        if p.desc:find('aggregation') or p.desc:find('Movie 2x') then active=true end
+        if p.desc:find('aggregation') or p.desc:find('Movie 2x') or p.desc:find('Restore 1x native output') then active=true end
     end
     local s={elapsed=mp.get_time()-started,pts=t,passes=n,active=active,avg_gpu_ms=total}
     for _,name in ipairs({'frame-drop-count','decoder-frame-drop-count','mistimed-frame-count','avsync','vo-res','hwdec-current','osd-width','osd-height','estimated-frame-number','container-fps'}) do
@@ -32,7 +32,12 @@ mp.register_event("playback-restart",function()
     if started then return end
     started=mp.get_time()
     timer=mp.add_periodic_timer(0.25,update)
-    if tag:match('temporal%-keys$') then
+    if tag:match('restore%-keys$') then
+        local keys={'Ctrl+r','Ctrl+u','Ctrl+u','Ctrl+i','Ctrl+r','Ctrl+t','Ctrl+r','Ctrl+t','Ctrl+r','Ctrl+d','Ctrl+r','Ctrl+m'}
+        for i,k in ipairs(keys) do
+            mp.add_timeout(i,function() mp.commandv('keypress',k) end)
+        end
+    elseif tag:match('temporal%-keys$') then
         local keys={'Ctrl+t','Ctrl+u','Ctrl+u','Ctrl+t','Ctrl+d','Ctrl+t','Ctrl+i','Ctrl+t','Ctrl+d'}
         for i,k in ipairs(keys) do
             mp.add_timeout(i,function() mp.commandv('keypress',k) end)
@@ -52,6 +57,28 @@ mp.register_event("playback-restart",function()
     end
     if shot then
         local frames=tonumber(os.getenv('SR_FRAMES')) or 1
+        local targets=os.getenv('SR_TARGETS')
+        if targets then
+            local positions=utils.parse_json(targets)
+            local i=0
+            local function nextframe()
+                i=i+1
+                if i>#positions then mp.commandv('quit') return end
+                mp.commandv('seek',tostring(positions[i]),'absolute+exact')
+            end
+            mp.register_event('playback-restart',function()
+                if i==0 then return end
+                mp.add_timeout(.08,function()
+                    update()
+                    stats[#stats].capture=i
+                    local dest=shot:gsub('%.png$', '-'..(i-1)..'.png')
+                    mp.commandv('screenshot-to-file',dest,'window')
+                    nextframe()
+                end)
+            end)
+            mp.add_timeout(.15,nextframe)
+            return
+        end
         local index=0
         local function capture()
             update()

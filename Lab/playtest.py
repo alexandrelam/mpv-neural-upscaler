@@ -7,10 +7,14 @@ from paths import work
 u=c.windll.user32
 u.SetProcessDPIAware()
 u.CreateWindowExW.restype=c.c_void_p
+def resize(width,height):
+    if not u.SetWindowPos(hwnd,None,0,0,width,height,0x0016):
+        raise RuntimeError('Could not resize benchmark window')
 hwnd=u.CreateWindowExW(0,'STATIC','SR benchmark',0x80000000,0,0,3840,2160,None,None,None,None)
 assert hwnd
-def test(name,source,tag,shot=False,extra=()):
+def test(name,source,tag,shot=False,extra=(),targets=None):
     env=dict(os.environ,SR_TAG=str(work/tag))
+    if targets is not None: env['SR_TARGETS']=json.dumps(targets)
     opt=['--no-config','--load-scripts=no','--no-resume-playback','--no-save-position-on-quit','--no-osc',
          '--no-osd-bar','--osd-level=0','--no-border','--focus-on=never','--vo=gpu-next','--gpu-api=vulkan',
          '--hwdec=auto','--scale=lanczos','--cscale=ewa_lanczos','--dscale=mitchell',
