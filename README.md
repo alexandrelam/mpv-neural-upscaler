@@ -28,7 +28,7 @@ The launcher uses Scoop mpv if installed, with a fallback to mpv.exe on PATH. It
 
 The target is 1080p SDR YUV film at 23.976 or 24 FPS on a UHD screen. The shader requires more than 1.3× enlargement on both axes. It predicts 2× brightness detail and leaves chroma scaling to mpv. It uses one frame at a time, so test fine moving textures for shimmer. The launcher defaults to ordinary scaling for detected PQ/HLG, video above 30.1 FPS or dimensions above 1920×1080. Manual overrides are possible. Ctrl+I shows whether a shader pass is actually running.
 
-**Open [Compare.html](Compare.html)** locally in a browser to move a divider between 11 options on five film stills. [Comparison.png](Comparison.png) gives a quick overview. Keep the crops folder beside the HTML file.
+**Open [Compare.html](Compare.html)** locally in a browser for a before-and-after view of five film stills. The left side starts with the decoded **1080p input**, shown with each pixel repeated 2× in each direction. The right starts with **Vivid**. Choose **4K reference** to see the source before downscaling and compression, or **Lanczos** to see the launcher's standard scaling. [Comparison.png](Comparison.png) gives a quick overview. Keep the crops folder beside the HTML file.
 
 ## What the measurements support
 
@@ -43,7 +43,7 @@ On the RX 6700 XT, **Vivid played 2,640 frames with zero reported drops** across
 
 ¹ Sum of mpv’s per-pass rolling averages at the last sample, including the final render. These values exclude decode and presentation. Playback was paced to a silent audio track in a hidden 4K window. The tests do not establish full-screen display pacing, real audio-device sync or stability across a feature-length film.
 
-![Crops from Tears of Steel comparing Movie 2×, Vivid, Crisp and the UHD reference](Comparison.png)
+![Crops from Tears of Steel comparing the 1080p input, Vivid, Crisp and the UHD reference](Comparison.png)
 
 Adapted from [Tears of Steel](https://mango.blender.org/production/first-original-footage-frames-in-4k/) © Blender Foundation / mango.blender.org, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 

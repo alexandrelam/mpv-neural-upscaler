@@ -23,8 +23,11 @@ The last column of measurements sums mpv’s final rolling GPU pass averages. Av
 
 Mean of five full UHD Tears of Steel comparisons, using the [same QP 26 protocol](Results.md). These are development comparisons, excluded from training but inspected during model selection. [Per-image scores](quality.json) and [gradient measurements](validation.json) are included.
 
+The [before-and-after viewer](../Compare.html) starts with the decoded 1080p input on the left and Vivid on the right. The input baseline (`lr`) repeats each FFmpeg-decoded RGB pixel in a 2×2 square before cropping or scoring. This preserves the input pixels and aligns them with the UHD output. FFmpeg and mpv can differ slightly in color conversion. For playback with the shader disabled, use the Lanczos comparison. The 4K reference is the source before downscaling and encoding.
+
 | Method | PSNR Y ↑ | SSIM Y ↑ | RMS gradient |
 |---|---:|---:|---:|
+| 1080p input · repeated pixels | 33.707 | 0.80166 | — |
 | Movie 2× | 34.815 | 0.81195 | 2.92 |
 | Lanczos | 34.953 | 0.81343 | 2.85 |
 | Natural | 34.993 | 0.81368 | 2.92 |

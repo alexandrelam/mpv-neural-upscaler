@@ -7,8 +7,8 @@ out=Path(__file__).resolve().parent
 from paths import work
 assets=out.parent/'crops'
 assets.mkdir(exist_ok=True)
-methods=['bicubic','lanczos','fs8','fs16','ef','movie','detail','natural','vivid','crisp','ref']
-titles=['Bicubic','Lanczos','FSRCNNX 8','FSRCNNX 16','EfRLFN','Movie 2x','Movie 2x Detail','Natural','Vivid','Crisp','4K reference']
+methods=['lr','bicubic','lanczos','fs8','fs16','ef','movie','detail','natural','vivid','crisp','ref']
+titles=['Before · 1080p input','Bicubic','Lanczos','FSRCNNX 8','FSRCNNX 16','EfRLFN','Movie 2x','Movie 2x Detail','Natural','After · Vivid','Crisp','4K reference']
 points=[(2790,535),(2650,635),(1510,925),(1900,885),(3060,710)]
 def luma(im):
     x=np.array(im,dtype=np.float32)
@@ -26,6 +26,10 @@ for i,(cx,cy) in enumerate(points):
     row={}
     for m in methods:
         im=Image.open(work/f'{m}{i}.png').convert('RGB')
+        if m=='lr':
+            # Repeat decoded pixels before cropping so even odd crop origins align.
+            assert im.size==(1920,1080)
+            im=im.resize((3840,2160),Image.Resampling.NEAREST)
         assert im.size==(3840,2160)
         if m!='ref': row[m]=scores(ref,luma(im))
         im.crop((cx-480,cy-300,cx+480,cy+300)).save(assets/f'{m}-{i}.png',compress_level=3)
@@ -37,7 +41,7 @@ for m in methods[:-1]:
 sheet=Image.new('RGB',(4*356+5*10,3*255+60),'#10151c')
 draw=ImageDraw.Draw(sheet)
 font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',21)
-for col,m in enumerate(['movie','vivid','crisp','ref']):
+for col,m in enumerate(['lr','vivid','crisp','ref']):
     x=10+col*366
     draw.text((x+4,10),titles[methods.index(m)],font=font,fill='#8ae4c8' if col==1 else '#f0f3f6')
     for j,i in enumerate([2,4,0]):

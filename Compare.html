@@ -23,23 +23,26 @@ input{width:100%;accent-color:#99dfce;margin:13px 0}a{color:#99dfce}footer{color
 @media(max-width:620px){body{padding:18px 10px}.pair{gap:6px}select{font-size:13px;padding:8px 2px}label{gap:3px}#swap{display:none}}
 </style>
 <header><div><small>RX 6700 XT &nbsp; / &nbsp; 1080p to UHD</small><h1>Compare the film frames</h1></div><button id="zoom">Zoom 2×</button></header>
-<p>Drag the divider to compare the original model with Vivid. Try Crisp on the window frames or Natural on skin. Choose 4K reference to see which details were really there.</p>
+<p>Drag the divider to compare the decoded 1080p input with the upscaled result. Each input pixel fills a 2 × 2 square so the views line up. Choose <strong>4K reference</strong> to see the source before compression and downscaling.</p>
 <nav id="scenes" aria-label="Scenes"></nav>
-<div class="pair"><label><b>A</b><select id="left"></select></label><button id="swap">Swap sides</button><label><select id="right"></select><b>B</b></label></div>
+<div class="pair"><label><b id="leftLabel">Before</b><select aria-label="Left image" id="left"></select></label><button id="swap">Swap sides</button><label><select aria-label="Right image" id="right"></select><b id="rightLabel">After</b></label></div>
 <div id="box"><img id="b" alt="Right comparison"><div id="front"><img id="a" alt="Left comparison"></div><div id="line"></div></div>
 <input aria-label="Image split" id="split" type="range" min="0" max="100" value="50">
-<div class="sub"><span>Use the arrow keys on the slider for fine adjustments.</span><button id="reset">Center divider</button></div>
+<div class="sub"><button id="onlyLeft">Show left</button><button id="reset">Center divider</button><button id="onlyRight">Show right</button></div>
 <footer>Source stills from <a href="https://mango.blender.org/production/first-original-footage-frames-in-4k/">Tears of Steel</a> © Blender Foundation / mango.blender.org, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Center-cropped, reduced to 1080p and H.264 encoded at QP 26. The reference skips this processing. EfRLFN used full-frame FP16 inference. The other upscalers are mpv window captures. Browser scaling can soften differences.</footer>
 <script>
 const $=id=>document.getElementById(id),l=$('left'),r=$('right'),box=$('box'),split=$('split')
 let scene=4,zoomed=false
-const modes={movie:'Movie 2× (original)',vivid:'Vivid',crisp:'Crisp',natural:'Natural',lanczos:'Lanczos',detail:'Movie 2× Detail',ef:'EfRLFN',bicubic:'Bicubic',fs8:'FSRCNNX 8',fs16:'FSRCNNX 16',ref:'4K reference'}
+const modes={lr:'1080p input',vivid:'Vivid',crisp:'Crisp',natural:'Natural',lanczos:'Lanczos',movie:'Movie 2× (v1)',detail:'Movie 2× Detail',ef:'EfRLFN',bicubic:'Bicubic',fs8:'FSRCNNX 8',fs16:'FSRCNNX 16',ref:'4K reference'}
 for(const s of [l,r])for(const [v,t] of Object.entries(modes))s.add(new Option(t,v))
-l.value='movie'
+l.value='lr'
 r.value='vivid'
 function show(){
-  $('a').src='crops/'+l.value+'-'+scene+'.png'
-  $('b').src='crops/'+r.value+'-'+scene+'.png'
+  for(const [side,mode,other,img] of [['left',l.value,r.value,$('a')],['right',r.value,l.value,$('b')]]){
+    $(side+'Label').textContent=mode==='lr'?'Before':mode==='ref'?'Source':other==='lr'?'After':side==='left'?'A':'B'
+    img.src='crops/'+mode+'-'+scene+'.png'
+    img.alt=modes[mode]
+  }
   Array.from($('scenes').children).forEach((el,i)=>el.setAttribute('aria-pressed',i===scene))
 }
 ;['Goggles','Workshop','Portrait','Costume','Canal'].forEach((t,i)=>{
@@ -55,11 +58,13 @@ $('zoom').onclick=()=>{
   for(const im of document.images){im.style.transform=zoomed?'scale(2)':'none';im.style.imageRendering=zoomed?'pixelated':'auto'}
   $('zoom').textContent=zoomed?'Fit crop':'Zoom 2×'
 }
-function move(x){split.value=x;$('front').style.clipPath='inset(0 '+(100-split.value)+'% 0 0)';$('line').style.left=split.value+'%'}
+function move(x){split.value=Math.max(0,Math.min(100,x));$('front').style.clipPath='inset(0 '+(100-split.value)+'% 0 0)';$('line').style.left=split.value+'%';$('line').hidden=+split.value===0||+split.value===100}
 function drag(e){const t=box.getBoundingClientRect();move((e.clientX-t.left)/t.width*100)}
 box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);drag(e)}
 box.onpointermove=e=>{if(box.hasPointerCapture(e.pointerId))drag(e)}
 split.oninput=()=>move(split.value)
 $('reset').onclick=()=>move(50)
+$('onlyLeft').onclick=()=>move(100)
+$('onlyRight').onclick=()=>move(0)
 show()
 </script></html>
