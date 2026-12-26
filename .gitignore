@@ -1,0 +1,9 @@
+/Player/cache/
+/work/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+.env
+Thumbs.db
+.DS_Store

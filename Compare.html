@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT (viewer code). Image credits in THIRD_PARTY.md. -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Movie 2× · Film comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 22px 50px;max-width:1100px;background:#101316;color:#f1f3f5;font:16px/1.5 system-ui,sans-serif}
+header,nav,.pair,.sub{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,.small{font-size:12px;letter-spacing:1.6px;color:#99dfce;font-weight:650;text-transform:uppercase}
+h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;margin:4px 0;font-weight:560}
+p{color:#c0c6ce;margin:4px 0 18px;font-size:15px}
+button,select{font:inherit;border:1px solid #49515a;color:inherit;background:#1a1e23;border-radius:6px;cursor:pointer;padding:7px 12px}
+button:hover,select:hover{border-color:#a9d8d0}button[aria-pressed=true]{color:#102721;background:#99dfce;border-color:#99dfce}
+nav{justify-content:start;gap:6px;margin:12px 0 22px}
+nav button{font-size:14px}
+.pair{margin-bottom:12px}label{display:flex;align-items:center;gap:10px}label b{color:#99dfce}
+#box{position:relative;width:100%;aspect-ratio:1.6;overflow:hidden;background:#050709;cursor:ew-resize;touch-action:none;border-radius:5px}
+img{position:absolute;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;transform-origin:center}
+#front{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+#line{position:absolute;left:50%;width:2px;height:100%;background:#fff;box-shadow:0 0 3px #000}
+#line:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);padding:3px 8px;border-radius:6px;background:#fff;color:#15201f;font-size:20px}
+input{width:100%;accent-color:#99dfce;margin:13px 0}a{color:#99dfce}footer{color:#929ba6;font-size:13px;margin-top:24px;border-top:1px solid #34383d;padding-top:18px}
+.sub{font-size:14px;color:#c0c6ce}.sub button{font-size:14px}
+@media(max-width:620px){body{padding:18px 10px}.pair{gap:6px}select{font-size:13px;padding:8px 2px}label{gap:3px}#swap{display:none}}
+</style>
+<header><div><small>RX 6700 XT &nbsp; / &nbsp; 1080p to UHD</small><h1>Compare the film frames</h1></div><button id="zoom">Zoom 2×</button></header>
+<p>Drag the divider across a 960 × 600 crop. Choose a method on each side, or compare either one with the 4K source.</p>
+<nav id="scenes" aria-label="Scenes"></nav>
+<div class="pair"><label><b>A</b><select id="left"></select></label><button id="swap">Swap sides</button><label><select id="right"></select><b>B</b></label></div>
+<div id="box"><img id="b" alt="Right comparison"><div id="front"><img id="a" alt="Left comparison"></div><div id="line"></div></div>
+<input aria-label="Image split" id="split" type="range" min="0" max="100" value="50">
+<div class="sub"><span>Use the arrow keys on the slider for fine adjustments.</span><button id="reset">Center divider</button></div>
+<footer>Source stills from <a href="https://mango.blender.org/production/first-original-footage-frames-in-4k/">Tears of Steel</a> © Blender Foundation / mango.blender.org, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Center-cropped, reduced to 1080p and H.264 encoded at QP 26. The reference skips this processing. EfRLFN used full-frame FP16 inference. The other upscalers are mpv window captures. Browser scaling can soften differences.</footer>
+<script>
+const $=id=>document.getElementById(id),l=$('left'),r=$('right'),box=$('box'),split=$('split')
+let scene=2,zoomed=false
+const modes={lanczos:'Lanczos',movie:'Movie 2×',detail:'Movie 2× Detail',ef:'EfRLFN',bicubic:'Bicubic',fs8:'FSRCNNX 8',fs16:'FSRCNNX 16',ref:'4K reference'}
+for(const s of [l,r])for(const [v,t] of Object.entries(modes))s.add(new Option(t,v))
+r.value='movie'
+function show(){
+  $('a').src='crops/'+l.value+'-'+scene+'.png'
+  $('b').src='crops/'+r.value+'-'+scene+'.png'
+  Array.from($('scenes').children).forEach((el,i)=>el.setAttribute('aria-pressed',i===scene))
+}
+;['Goggles','Workshop','Portrait','Costume','Canal'].forEach((t,i)=>{
+  const el=document.createElement('button')
+  el.textContent=t
+  el.onclick=()=>{scene=i;show()}
+  $('scenes').append(el)
+})
+l.onchange=r.onchange=show
+$('swap').onclick=()=>{const v=l.value;l.value=r.value;r.value=v;show()}
+$('zoom').onclick=()=>{
+  zoomed=!zoomed
+  for(const im of document.images){im.style.transform=zoomed?'scale(2)':'none';im.style.imageRendering=zoomed?'pixelated':'auto'}
+  $('zoom').textContent=zoomed?'Fit crop':'Zoom 2×'
+}
+function move(x){split.value=x;$('front').style.clipPath='inset(0 '+(100-split.value)+'% 0 0)';$('line').style.left=split.value+'%'}
+function drag(e){const t=box.getBoundingClientRect();move((e.clientX-t.left)/t.width*100)}
+box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);drag(e)}
+box.onpointermove=e=>{if(box.hasPointerCapture(e.pointerId))drag(e)}
+split.oninput=()=>move(split.value)
+$('reset').onclick=()=>move(50)
+show()
+</script></html>

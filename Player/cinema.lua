@@ -1,0 +1,50 @@
+-- SPDX-License-Identifier: MIT
+-- Private to the launcher. Toggle only the single shader supplied on the command line.
+local path=(mp.get_property_native("glsl-shaders") or {})[1]
+if not path then mp.msg.error("Missing shader path") return end
+local enabled,detail,manual=true,false,false
+local detailpath=path:gsub("movie%.glsl$","detail.glsl")
+local function label()
+    return detail and 'Movie 2x Detail' or 'Movie 2x'
+end
+local function apply(on)
+    enabled=on
+    mp.set_property_native("glsl-shaders",on and {detail and detailpath or path} or {})
+end
+local function status()
+    local passes=(mp.get_property_native('vo-passes') or {}).fresh or {}
+    local active=false
+    local ms=0
+    for _,p in ipairs(passes) do
+        if p.desc:find('aggregation') or p.desc:find('Movie 2x') then active=true end
+        ms=ms+p.avg/1e6
+    end
+    local mode=active and label() or (enabled and 'Waiting for upscale' or 'Standard scaling')
+    mp.osd_message(string.format("%s   |   %d x %d\nGPU passes %.1f ms avg   |   %d dropped",mode,
+        mp.get_property_number('osd-width',0),mp.get_property_number('osd-height',0),ms,
+        mp.get_property_number('frame-drop-count',0)),3)
+end
+local function automatic()
+    if manual then return end
+    local fps=mp.get_property_number('container-fps',0)
+    local trc=mp.get_property('video-params/gamma','')
+    local w=mp.get_property_number('width',0)
+    local h=mp.get_property_number('height',0)
+    local use=fps<=30.1 and w<=1920 and h<=1080 and trc~='pq' and trc~='hlg'
+    if use~=enabled then apply(use) end
+end
+mp.register_event('start-file',function() manual=false end)
+mp.register_event('file-loaded',automatic)
+mp.register_event('video-reconfig',automatic)
+mp.add_key_binding('Ctrl+u','toggle-upscale',function()
+    manual=true
+    apply(not enabled)
+    mp.osd_message(enabled and label()..' enabled' or 'Lanczos',2)
+end)
+mp.add_key_binding('Ctrl+d','toggle-detail',function()
+    manual=true
+    detail=not detail
+    apply(true)
+    mp.osd_message(label(),2)
+end)
+mp.add_key_binding('Ctrl+i','check-upscale',status)
