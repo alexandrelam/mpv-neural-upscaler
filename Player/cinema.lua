@@ -2,14 +2,23 @@
 -- Private to the launcher. Toggle only the single shader supplied on the command line.
 local path=(mp.get_property_native("glsl-shaders") or {})[1]
 if not path then mp.msg.error("Missing shader path") return end
-local enabled,detail,manual=true,false,false
-local detailpath=path:gsub("movie%.glsl$","detail.glsl")
+local enabled,manual=true,false
+local modern={'vivid','crisp','natural'}
+local classic={'movie','detail'}
+local family,index=modern,1
+local dir=path:match('^(.*[/\\])') or ''
+local names={movie='Movie 2x',detail='Movie 2x Detail',natural='Natural',vivid='Vivid',crisp='Crisp'}
+for _,modes in ipairs({modern,classic}) do
+    for i,name in ipairs(modes) do
+        if path==dir..name..'.glsl' then family,index=modes,i end
+    end
+end
 local function label()
-    return detail and 'Movie 2x Detail' or 'Movie 2x'
+    return names[family[index]]
 end
 local function apply(on)
     enabled=on
-    mp.set_property_native("glsl-shaders",on and {detail and detailpath or path} or {})
+    mp.set_property_native("glsl-shaders",on and {dir..family[index]..'.glsl'} or {})
 end
 local function status()
     local passes=(mp.get_property_native('vo-passes') or {}).fresh or {}
@@ -43,7 +52,14 @@ mp.add_key_binding('Ctrl+u','toggle-upscale',function()
 end)
 mp.add_key_binding('Ctrl+d','toggle-detail',function()
     manual=true
-    detail=not detail
+    index=index % #family + 1
+    apply(true)
+    mp.osd_message(label(),2)
+end)
+mp.add_key_binding('Ctrl+m','toggle-model',function()
+    manual=true
+    family=(family==modern) and classic or modern
+    index=1
     apply(true)
     mp.osd_message(label(),2)
 end)

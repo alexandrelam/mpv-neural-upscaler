@@ -16,11 +16,12 @@ def test(name,source,tag,shot=False,extra=()):
          '--hwdec=auto','--scale=lanczos','--cscale=ewa_lanczos','--dscale=mitchell',
          '--gpu-shader-cache-dir='+str(work/'cache'),'--wid='+str(hwnd),'--ao=null',
          '--script='+str(out/'measure.lua'),'--no-terminal','--log-file='+str(work/(tag+'.log'))]
-    if name.startswith('fs') or name in ('movie','detail'): opt+=['--glsl-shader='+str((out if name.startswith('fs') else out.parent/'Player')/(name+'.glsl'))]
+    if name.startswith('fs') or name in ('movie','detail','natural','vivid','crisp'): opt+=['--glsl-shader='+str((out if name.startswith('fs') else out.parent/'Player')/(name+'.glsl'))]
     if name=='bicubic': opt+=['--scale=bicubic']
     if not tag.endswith('-movie'):
         opt+=['--hwdec=no','--cscale=bicubic_fast']
     if shot:
+        env['SR_FRAMES']=str(int(shot))
         opt+=['--pause','--screenshot-high-bit-depth=no','--screenshot-format=png','--screenshot-png-compression=1']
         env['SR_CAPTURE']=str(work/(tag+'.png'))
     begin=time.perf_counter()
@@ -30,7 +31,7 @@ def test(name,source,tag,shot=False,extra=()):
         while u.PeekMessageW(msg,None,0,0,1):
             u.TranslateMessage(msg)
             u.DispatchMessageW(msg)
-        if time.perf_counter()-begin>(15 if shot else 65):
+        if time.perf_counter()-begin>(15+int(shot) if shot else 65):
             p.kill()
             raise RuntimeError('timeout '+tag)
         time.sleep(.005)
@@ -44,7 +45,18 @@ def test(name,source,tag,shot=False,extra=()):
     report.write_text(json.dumps(data,indent=2))
 if __name__=='__main__':
     for name in sys.argv[1:]:
-        if name=='shots':
+        if name in ('natural','vivid','crisp'):
+            for source, suffix in [('movie','23976'),('movie24','24'),('movie10','hevc')]:
+                test(name,source+'.mp4',name+'-'+suffix)
+        elif name=='modern-keys':
+            test('vivid','movie24.mp4',name,False,['--end=11','--script='+str(out.parent/'Player'/'cinema.lua')])
+        elif name=='street':
+            for mode in ('lanczos','movie','natural','vivid','crisp'):
+                test(mode, 'street.mp4', 'street-'+mode+'-seq', 12)
+        elif name=='restore-shots':
+            for mode in ('natural','vivid','crisp'):
+                for i in range(5): test(mode,f'frame{i}.mp4',mode+str(i),True)
+        elif name=='shots':
             for i in range(5):
                 for shader in ('lanczos','fs8','fs16','bicubic'):
                     test(shader,f'frame{i}.mp4',shader+str(i),True)

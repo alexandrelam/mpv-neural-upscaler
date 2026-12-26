@@ -1,6 +1,6 @@
 # Licenses and credits
 
-The [MIT license](LICENSE) covers the original player, Movie 2× and Detail shaders, student model, comparison viewer code and lab scripts. The following materials retain their own terms.
+The [MIT license](LICENSE) covers the original player, Movie 2×, Detail, Natural, Vivid and Crisp shaders, locally trained models, comparison viewer code and lab scripts. The following materials retain their own terms.
 
 | Files | Source and terms |
 |---|---|
@@ -9,3 +9,5 @@ The [MIT license](LICENSE) covers the original player, Movie 2× and Detail shad
 | `crops/*.png`, `Comparison.png` | [Tears of Steel original footage](https://mango.blender.org/production/first-original-footage-frames-in-4k/) © Blender Foundation / mango.blender.org, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The images are cropped. Comparison variants were also downsampled, compressed, upscaled and assembled into a comparison sheet. |
 
 Movie 2× was trained using EfRLFN predictions as part of its supervision. See [the experimental notes](Lab/Results.md) for the architecture, datasets and paper citation. No training photographs, source clips, player binaries or Python environment are distributed.
+
+Natural and Vivid were trained separately on Windows wallpaper crops, generated geometry and luma patches from the first UHD frames of Crowd Run, Ducks Take Off and In To Tree. Old Town Cross and Park Joy were used for testing. These SVT Multi Format test sequences are available through the [Xiph video test media collection](https://media.xiph.org/video/derf/). See [training notes and scores](Lab/Enhancement.md).

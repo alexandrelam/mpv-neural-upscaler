@@ -1,6 +1,6 @@
 # mpv-neural-upscaler
 
-Real-time 2× neural video upscaling for mpv on Windows. The included Movie 2× shader runs directly in mpv with Vulkan. Tested on an AMD Radeon RX 6700 XT with 1080p SDR movies at 23.976 and 24 FPS.
+Real-time 2× neural video upscaling for mpv on Windows. The shaders run directly in mpv with Vulkan. Tested on an AMD Radeon RX 6700 XT with 1080p SDR clips at 23.976 and 24 FPS.
 
 ## Quick start
 
@@ -13,11 +13,14 @@ Real-time 2× neural video upscaling for mpv on Windows. The included Movie 2× 
 | Key | Action |
 |---|---|
 | Ctrl+U | Switch between the selected neural mode and Lanczos |
-| Ctrl+D | Switch between Movie 2× and Detail, enabling neural upscaling |
+| Ctrl+D | Cycle Vivid → Crisp → Natural → Vivid, enabling neural upscaling |
+| Ctrl+M | Switch between the new and original models. In the original set, Ctrl+D toggles Movie 2× and Detail |
 | Ctrl+I | Show the active mode, window size, average GPU pass time and dropped frames |
 | F / Space / Q | Toggle full screen, pause or quit |
 
-Try **Ctrl+U** on a paused face or a building with fine lines. Use **Ctrl+D** for stronger local contrast. Detail can make compression and grain more prominent. If the drop counter keeps rising, switch to Lanczos. Close this instance and launch mpv normally to return to your usual settings.
+Start with **Vivid**, the default. It predicts stronger fine texture, which can include details absent from the source. Try **Crisp** for extra sharpening on soft transfers. It can exaggerate compression, halos and shimmer. Choose **Natural** for a more faithful rendition, especially on faces, grain or busy camera pans.
+
+Try **Ctrl+U** on a paused face or a building with fine lines. Resume playback to check motion. If the drop counter keeps rising, press **Ctrl+M** for the lighter original shader or **Ctrl+U** for Lanczos. Close this instance and launch mpv normally to return to your usual settings.
 
 The launcher uses Scoop mpv if installed, with a fallback to mpv.exe on PATH. It ignores user configuration and auto-loaded scripts, uses Vulkan with software video decoding, and keeps its shader cache under Player. It does not change file associations, edit mpv.conf or require Python, VapourSynth or an extra installation. Custom key bindings and resume history from your normal profile are deliberately excluded.
 
@@ -25,21 +28,22 @@ The launcher uses Scoop mpv if installed, with a fallback to mpv.exe on PATH. It
 
 The target is 1080p SDR YUV film at 23.976 or 24 FPS on a UHD screen. The shader requires more than 1.3× enlargement on both axes. It predicts 2× brightness detail and leaves chroma scaling to mpv. It uses one frame at a time, so test fine moving textures for shimmer. The launcher defaults to ordinary scaling for detected PQ/HLG, video above 30.1 FPS or dimensions above 1920×1080. Manual overrides are possible. Ctrl+I shows whether a shader pass is actually running.
 
-**Open [Compare.html](Compare.html)** in a browser to move a divider between eight methods and references on five film stills. [Comparison.png](Comparison.png) gives a quick overview. Keep the crops folder beside the HTML file.
+**Open [Compare.html](Compare.html)** locally in a browser to move a divider between 11 options on five film stills. [Comparison.png](Comparison.png) gives a quick overview. Keep the crops folder beside the HTML file.
 
 ## What the measurements support
 
-On the RX 6700 XT, the compact model met both target frame rates in short local tests. **Lanczos retained a small lead in fidelity** on these five frames. The neural option is worth comparing on material you watch. A large improvement over Lanczos or equivalence to NVIDIA RTX Video Super Resolution has not been demonstrated.
+On the RX 6700 XT, **Vivid played 2,640 frames with zero reported drops** across the three tests below. It increased adjacent-pixel contrast by 24% over the original model on five film stills. Compression artifacts and noise can raise this measure too. Natural narrowly led the stills in reference fidelity. The original model scored higher on a separate short moving sequence. [Full results and tradeoffs](Lab/Enhancement.md).
 
 | 1920×1080 → 3840×2160 | Tested frames | Reported drops | GPU pass time¹ |
 |---|---:|---:|---:|
-| Movie 2× · H.264 · 23.976 FPS | 720 | 0 | 7.52 ms |
-| Movie 2× · H.264 · 24 FPS | 720 | 0 | 7.17 ms |
-| Movie 2× · HEVC Main 10 · 24 FPS | 1,200 | 0 | 8.62 ms |
+| Vivid · H.264 · 23.976 FPS | 720 | 0 | 19.40 ms |
+| Vivid · H.264 · 24 FPS | 720 | 0 | 17.40 ms |
+| Vivid · HEVC Main 10 · 24 FPS | 1,200 | 0 | 19.39 ms |
+| Crisp · H.264 · 24 FPS | 720 | 1 | 23.09 ms |
 
 ¹ Sum of mpv’s per-pass rolling averages at the last sample, including the final render. These values exclude decode and presentation. Playback was paced to a silent audio track in a hidden 4K window. The tests do not establish full-screen display pacing, real audio-device sync or stability across a feature-length film.
 
-![Crops from Tears of Steel comparing Lanczos, Movie 2×, EfRLFN and the UHD reference](Comparison.png)
+![Crops from Tears of Steel comparing Movie 2×, Vivid, Crisp and the UHD reference](Comparison.png)
 
 Adapted from [Tears of Steel](https://mango.blender.org/production/first-original-footage-frames-in-4k/) © Blender Foundation / mango.blender.org, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 

@@ -7,8 +7,8 @@ out=Path(__file__).resolve().parent
 from paths import work
 assets=out.parent/'crops'
 assets.mkdir(exist_ok=True)
-methods=['bicubic','lanczos','fs8','fs16','ef','movie','detail','ref']
-titles=['Bicubic','Lanczos','FSRCNNX 8','FSRCNNX 16','EfRLFN','Movie 2x','Movie 2x Detail','4K reference']
+methods=['bicubic','lanczos','fs8','fs16','ef','movie','detail','natural','vivid','crisp','ref']
+titles=['Bicubic','Lanczos','FSRCNNX 8','FSRCNNX 16','EfRLFN','Movie 2x','Movie 2x Detail','Natural','Vivid','Crisp','4K reference']
 points=[(2790,535),(2650,635),(1510,925),(1900,885),(3060,710)]
 def luma(im):
     x=np.array(im,dtype=np.float32)
@@ -37,7 +37,7 @@ for m in methods[:-1]:
 sheet=Image.new('RGB',(4*356+5*10,3*255+60),'#10151c')
 draw=ImageDraw.Draw(sheet)
 font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',21)
-for col,m in enumerate(['lanczos','movie','ef','ref']):
+for col,m in enumerate(['movie','vivid','crisp','ref']):
     x=10+col*366
     draw.text((x+4,10),titles[methods.index(m)],font=font,fill='#8ae4c8' if col==1 else '#f0f3f6')
     for j,i in enumerate([2,4,0]):

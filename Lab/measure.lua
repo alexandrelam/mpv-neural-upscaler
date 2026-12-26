@@ -32,7 +32,12 @@ mp.register_event("playback-restart",function()
     if started then return end
     started=mp.get_time()
     timer=mp.add_periodic_timer(0.25,update)
-    if tag:match('controls$') then
+    if tag:match('modern%-keys$') then
+        local keys={'Ctrl+u','Ctrl+u','Ctrl+d','Ctrl+d','Ctrl+d','Ctrl+m','Ctrl+d','Ctrl+m','Ctrl+i'}
+        for i,k in ipairs(keys) do
+            mp.add_timeout(i,function() mp.commandv('keypress',k) end)
+        end
+    elseif tag:match('controls$') then
         local function key(t,k) mp.add_timeout(t,function() mp.commandv('keypress',k) end) end
         key(.6,'Ctrl+u')
         key(1.6,'Ctrl+u')
@@ -41,11 +46,18 @@ mp.register_event("playback-restart",function()
         key(3.8,'Ctrl+d')
     end
     if shot then
-        mp.add_timeout(0.55,function()
+        local frames=tonumber(os.getenv('SR_FRAMES')) or 1
+        local index=0
+        local function capture()
             update()
-            mp.commandv('screenshot-to-file',shot,'window')
-            mp.commandv('quit')
-        end)
+            local path=frames==1 and shot or shot:gsub('%.png$', '-'..index..'.png')
+            mp.commandv('screenshot-to-file',path,'window')
+            index=index+1
+            if index>=frames then mp.commandv('quit') return end
+            mp.commandv('frame-step')
+            mp.add_timeout(0.25,capture)
+        end
+        mp.add_timeout(0.55,capture)
     end
 end)
 mp.add_hook('on_unload',50,function()

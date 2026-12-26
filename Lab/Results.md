@@ -1,5 +1,7 @@
 # EfRLFN and real-time playback on the RX 6700 XT
 
+This report covers the original Movie 2× experiment. The launcher now starts in Vivid. See [the second experiment](Enhancement.md) for current performance, training and motion tests.
+
 **Verdict.** At 24 FPS a frame has 41.67 ms. The official network took 2,361 ms with a straightforward DirectML graph and 195 ms with the fastest tile configuration tested. The included player instead runs a small two-pass model trained locally. It met the timing goal on all three short playback tests. Image quality is a closer call. Lanczos scored highest on the five reference comparisons.
 
 ## What was measured
@@ -87,6 +89,7 @@ $py = '.\.venv\Scripts\python.exe'
 & $py -B Lab/prepare.py
 & $py -B Lab/compare_model.py
 & $py -B Lab/playtest.py shots newshots detailshots
+& $py -B Lab/playtest.py restore-shots
 & $py -B Lab/quality.py
 & $py -B Lab/playtest.py film film24 hevc controls
 ```

@@ -5,4 +5,4 @@ set "player=%USERPROFILE%\scoop\apps\mpv\current\mpv.exe"
 if not exist "%player%" set "player=mpv.exe"
 set "view=--fullscreen"
 if "%~1"=="" set "view=--idle=yes --force-window=yes --title=Drop-a-movie-here-then-press-F"
-start "" "%player%" --no-config --load-scripts=no --no-resume-playback --no-save-position-on-quit --vo=gpu-next --gpu-api=vulkan --hwdec=no --scale=lanczos --cscale=bicubic_fast --dscale=mitchell --gpu-shader-cache-dir="%~dp0Player\cache" --glsl-shader="%~dp0Player\movie.glsl" --script="%~dp0Player\cinema.lua" %view% -- %*
+start "" "%player%" --no-config --load-scripts=no --no-resume-playback --no-save-position-on-quit --vo=gpu-next --gpu-api=vulkan --hwdec=no --scale=lanczos --cscale=bicubic_fast --dscale=mitchell --gpu-shader-cache-dir="%~dp0Player\cache" --glsl-shader="%~dp0Player\vivid.glsl" --script="%~dp0Player\cinema.lua" %view% -- %*
