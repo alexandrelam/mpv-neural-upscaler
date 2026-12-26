@@ -1,0 +1,622 @@
+{
+  "pan": {
+    "mean_after_first": {
+      "fidelity": {
+        "psnr": 35.82588873969184,
+        "gradient": 3.644752555521406,
+        "correlation": 0.5454165405697293,
+        "change_rmse": 5.751221444871691
+      },
+      "single": {
+        "psnr": 35.762017567952476,
+        "gradient": 3.6408162170538207,
+        "correlation": 0.539233879910575,
+        "change_rmse": 5.789306428697374
+      }
+    },
+    "frames": [
+      {
+        "reset": true,
+        "fidelity": {
+          "psnr": 36.13246154785156,
+          "gradient": 6.405480606434725,
+          "correlation": 0.7612104415893555
+        },
+        "history_mae": 0.0,
+        "single": {
+          "psnr": 36.13246154785156,
+          "gradient": 6.405480606434725,
+          "correlation": 0.7612104415893555
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 36.21770095825195,
+          "gradient": 6.436008522704655,
+          "correlation": 0.7689476013183594,
+          "change_rmse": 5.342644214630127
+        },
+        "history_mae": 0.4036136567592621,
+        "single": {
+          "psnr": 36.09934616088867,
+          "gradient": 6.419522528906032,
+          "correlation": 0.762406051158905,
+          "change_rmse": 5.38555383682251
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 36.22975158691406,
+          "gradient": 6.439005086455253,
+          "correlation": 0.769061267375946,
+          "change_rmse": 5.300175189971924
+        },
+        "history_mae": 0.4044923782348633,
+        "single": {
+          "psnr": 36.11214828491211,
+          "gradient": 6.422451680604015,
+          "correlation": 0.7623199224472046,
+          "change_rmse": 5.385946750640869
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 36.229583740234375,
+          "gradient": 6.440205201008493,
+          "correlation": 0.7694911956787109,
+          "change_rmse": 5.300805568695068
+        },
+        "history_mae": 0.40446633100509644,
+        "single": {
+          "psnr": 36.10125732421875,
+          "gradient": 6.42092457995247,
+          "correlation": 0.7625744342803955,
+          "change_rmse": 5.390350341796875
+        }
+      },
+      {
+        "reset": true,
+        "fidelity": {
+          "psnr": 35.429744720458984,
+          "gradient": 2.124338316116381,
+          "correlation": 0.40878358483314514
+        },
+        "history_mae": 0.0,
+        "single": {
+          "psnr": 35.429744720458984,
+          "gradient": 2.124338316116381,
+          "correlation": 0.40878358483314514
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 35.45547866821289,
+          "gradient": 2.134678321580227,
+          "correlation": 0.41686972975730896,
+          "change_rmse": 6.1047515869140625
+        },
+        "history_mae": 0.1880829781293869,
+        "single": {
+          "psnr": 35.424835205078125,
+          "gradient": 2.1409212459868536,
+          "correlation": 0.4120708703994751,
+          "change_rmse": 6.116086006164551
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 35.45737075805664,
+          "gradient": 2.136361712025297,
+          "correlation": 0.41625019907951355,
+          "change_rmse": 6.090327739715576
+        },
+        "history_mae": 0.18799631297588348,
+        "single": {
+          "psnr": 35.427677154541016,
+          "gradient": 2.1440295340442246,
+          "correlation": 0.4112400710582733,
+          "change_rmse": 6.111907958984375
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 35.458526611328125,
+          "gradient": 2.1395748429119816,
+          "correlation": 0.41750624775886536,
+          "change_rmse": 6.094413757324219
+        },
+        "history_mae": 0.18850621581077576,
+        "single": {
+          "psnr": 35.42417526245117,
+          "gradient": 2.1414745478651365,
+          "correlation": 0.4121245741844177,
+          "change_rmse": 6.11719274520874
+        }
+      },
+      {
+        "reset": true,
+        "fidelity": {
+          "psnr": 35.76008605957031,
+          "gradient": 2.342760736435722,
+          "correlation": 0.44039392471313477
+        },
+        "history_mae": 0.0,
+        "single": {
+          "psnr": 35.76008605957031,
+          "gradient": 2.342760736435722,
+          "correlation": 0.44039392471313477
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 35.79436492919922,
+          "gradient": 2.358986601806699,
+          "correlation": 0.4502243101596832,
+          "change_rmse": 5.851133346557617
+        },
+        "history_mae": 0.16940928995609283,
+        "single": {
+          "psnr": 35.75690841674805,
+          "gradient": 2.3601490119299284,
+          "correlation": 0.44369611144065857,
+          "change_rmse": 5.865314483642578
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 35.79414749145508,
+          "gradient": 2.357736379055799,
+          "correlation": 0.4494536519050598,
+          "change_rmse": 5.837704658508301
+        },
+        "history_mae": 0.17082184553146362,
+        "single": {
+          "psnr": 35.75517654418945,
+          "gradient": 2.35742523189227,
+          "correlation": 0.4423053562641144,
+          "change_rmse": 5.864227771759033
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 35.79607391357422,
+          "gradient": 2.3602163321442577,
+          "correlation": 0.4509446620941162,
+          "change_rmse": 5.83903694152832
+        },
+        "history_mae": 0.17168742418289185,
+        "single": {
+          "psnr": 35.75663375854492,
+          "gradient": 2.36044759230346,
+          "correlation": 0.44436752796173096,
+          "change_rmse": 5.867177963256836
+        }
+      }
+    ]
+  },
+  "street": {
+    "mean_after_first": {
+      "fidelity": {
+        "psnr": 30.682765787298028,
+        "gradient": 4.1735848223560055,
+        "correlation": 0.3564784282987768,
+        "change_rmse": 9.485885880210184
+      },
+      "single": {
+        "psnr": 30.67702328075062,
+        "gradient": 4.170666431772731,
+        "correlation": 0.3558633462949233,
+        "change_rmse": 9.494369940324264
+      }
+    },
+    "frames": [
+      {
+        "reset": true,
+        "fidelity": {
+          "psnr": 31.522354125976562,
+          "gradient": 4.6566975200969365,
+          "correlation": 0.5050221681594849
+        },
+        "history_mae": 0.0,
+        "single": {
+          "psnr": 31.522354125976562,
+          "gradient": 4.6566975200969365,
+          "correlation": 0.5050221681594849
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 30.58559226989746,
+          "gradient": 4.224676035352072,
+          "correlation": 0.3345647156238556,
+          "change_rmse": 9.119933128356934
+        },
+        "history_mae": 0.30334141850471497,
+        "single": {
+          "psnr": 30.603801727294922,
+          "gradient": 4.175789352884533,
+          "correlation": 0.3373701274394989,
+          "change_rmse": 9.11131763458252
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 30.508699417114258,
+          "gradient": 4.237976152498582,
+          "correlation": 0.3527589440345764,
+          "change_rmse": 9.74889087677002
+        },
+        "history_mae": 0.2921692132949829,
+        "single": {
+          "psnr": 30.495635986328125,
+          "gradient": 4.238316840206058,
+          "correlation": 0.35059186816215515,
+          "change_rmse": 9.753128051757812
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 30.63041877746582,
+          "gradient": 4.1613277297180895,
+          "correlation": 0.35318461060523987,
+          "change_rmse": 9.603092193603516
+        },
+        "history_mae": 0.2648225426673889,
+        "single": {
+          "psnr": 30.62249755859375,
+          "gradient": 4.156272328983699,
+          "correlation": 0.35239285230636597,
+          "change_rmse": 9.61421012878418
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 30.87552261352539,
+          "gradient": 4.345022767339994,
+          "correlation": 0.37140676379203796,
+          "change_rmse": 9.33947467803955
+        },
+        "history_mae": 0.2691500186920166,
+        "single": {
+          "psnr": 30.855215072631836,
+          "gradient": 4.381231818091086,
+          "correlation": 0.3693412244319916,
+          "change_rmse": 9.3569917678833
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 30.63916015625,
+          "gradient": 4.1415045758482165,
+          "correlation": 0.3432345688343048,
+          "change_rmse": 9.376740455627441
+        },
+        "history_mae": 0.2810288965702057,
+        "single": {
+          "psnr": 30.646055221557617,
+          "gradient": 4.1125005242832176,
+          "correlation": 0.34438425302505493,
+          "change_rmse": 9.385628700256348
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 30.667837142944336,
+          "gradient": 4.126361031053035,
+          "correlation": 0.3541371822357178,
+          "change_rmse": 9.667777061462402
+        },
+        "history_mae": 0.27726036310195923,
+        "single": {
+          "psnr": 30.657550811767578,
+          "gradient": 4.125116633147593,
+          "correlation": 0.35258013010025024,
+          "change_rmse": 9.674749374389648
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 30.66262435913086,
+          "gradient": 4.074266554282032,
+          "correlation": 0.35037559270858765,
+          "change_rmse": 9.568443298339844
+        },
+        "history_mae": 0.25776171684265137,
+        "single": {
+          "psnr": 30.652341842651367,
+          "gradient": 4.067773093397614,
+          "correlation": 0.348954439163208,
+          "change_rmse": 9.581475257873535
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 30.76300048828125,
+          "gradient": 4.2260013683466795,
+          "correlation": 0.37296605110168457,
+          "change_rmse": 9.546470642089844
+        },
+        "history_mae": 0.2744428813457489,
+        "single": {
+          "psnr": 30.75265884399414,
+          "gradient": 4.248513972247821,
+          "correlation": 0.37188005447387695,
+          "change_rmse": 9.561097145080566
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 30.697935104370117,
+          "gradient": 4.083021668760426,
+          "correlation": 0.3477240800857544,
+          "change_rmse": 9.393717765808105
+        },
+        "history_mae": 0.25990530848503113,
+        "single": {
+          "psnr": 30.701303482055664,
+          "gradient": 4.069948543435351,
+          "correlation": 0.34829121828079224,
+          "change_rmse": 9.398849487304688
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 30.737430572509766,
+          "gradient": 4.0674803402729784,
+          "correlation": 0.35932210087776184,
+          "change_rmse": 9.508894920349121
+        },
+        "history_mae": 0.2689954936504364,
+        "single": {
+          "psnr": 30.72463035583496,
+          "gradient": 4.062203554750104,
+          "correlation": 0.35775020718574524,
+          "change_rmse": 9.516857147216797
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 30.742202758789062,
+          "gradient": 4.221794822443957,
+          "correlation": 0.3815881013870239,
+          "change_rmse": 9.471309661865234
+        },
+        "history_mae": 0.2643129825592041,
+        "single": {
+          "psnr": 30.735565185546875,
+          "gradient": 4.239664088072969,
+          "correlation": 0.3809604346752167,
+          "change_rmse": 9.4837646484375
+        }
+      }
+    ]
+  },
+  "park": {
+    "mean_after_first": {
+      "fidelity": {
+        "psnr": 34.092694369229406,
+        "gradient": 6.066602213161826,
+        "correlation": 0.7455203533172607,
+        "change_rmse": 6.492815841328014
+      },
+      "single": {
+        "psnr": 34.08927674727006,
+        "gradient": 6.092943029553004,
+        "correlation": 0.7462402148680254,
+        "change_rmse": 6.4885804869911885
+      }
+    },
+    "frames": [
+      {
+        "reset": true,
+        "fidelity": {
+          "psnr": 34.91444778442383,
+          "gradient": 6.71019260886588,
+          "correlation": 0.8102600574493408
+        },
+        "history_mae": 0.0,
+        "single": {
+          "psnr": 34.91444778442383,
+          "gradient": 6.71019260886588,
+          "correlation": 0.8102600574493408
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 33.74209976196289,
+          "gradient": 6.436154607887898,
+          "correlation": 0.7532494068145752,
+          "change_rmse": 6.325578689575195
+        },
+        "history_mae": 0.28018060326576233,
+        "single": {
+          "psnr": 33.728424072265625,
+          "gradient": 6.443855652968107,
+          "correlation": 0.7528084516525269,
+          "change_rmse": 6.3231682777404785
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 34.026123046875,
+          "gradient": 6.559132041438074,
+          "correlation": 0.7701551914215088,
+          "change_rmse": 6.706172466278076
+        },
+        "history_mae": 0.271727055311203,
+        "single": {
+          "psnr": 34.02110290527344,
+          "gradient": 6.611873549102728,
+          "correlation": 0.7711181044578552,
+          "change_rmse": 6.698905944824219
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 33.789676666259766,
+          "gradient": 6.386803302232172,
+          "correlation": 0.7557776570320129,
+          "change_rmse": 6.725839614868164
+        },
+        "history_mae": 0.27237820625305176,
+        "single": {
+          "psnr": 33.77151107788086,
+          "gradient": 6.403358128055144,
+          "correlation": 0.7552361488342285,
+          "change_rmse": 6.725523948669434
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 34.32160186767578,
+          "gradient": 6.495799686129641,
+          "correlation": 0.7790887355804443,
+          "change_rmse": 6.5458807945251465
+        },
+        "history_mae": 0.2570428252220154,
+        "single": {
+          "psnr": 34.32259750366211,
+          "gradient": 6.553732791765915,
+          "correlation": 0.7806496024131775,
+          "change_rmse": 6.542160511016846
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 33.859825134277344,
+          "gradient": 6.142857593945193,
+          "correlation": 0.7391597628593445,
+          "change_rmse": 6.506260871887207
+        },
+        "history_mae": 0.26829585433006287,
+        "single": {
+          "psnr": 33.85682678222656,
+          "gradient": 6.1315243904765,
+          "correlation": 0.7391518354415894,
+          "change_rmse": 6.4987874031066895
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 34.30510711669922,
+          "gradient": 5.964771042431456,
+          "correlation": 0.7466630935668945,
+          "change_rmse": 6.558285713195801
+        },
+        "history_mae": 0.2311674803495407,
+        "single": {
+          "psnr": 34.30725860595703,
+          "gradient": 5.997909621928918,
+          "correlation": 0.7478602528572083,
+          "change_rmse": 6.551539897918701
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 33.943687438964844,
+          "gradient": 5.754218251412961,
+          "correlation": 0.7228193879127502,
+          "change_rmse": 6.502296447753906
+        },
+        "history_mae": 0.22486098110675812,
+        "single": {
+          "psnr": 33.94080352783203,
+          "gradient": 5.774454816536145,
+          "correlation": 0.723357617855072,
+          "change_rmse": 6.4967217445373535
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 34.698116302490234,
+          "gradient": 5.793081417919015,
+          "correlation": 0.7546323537826538,
+          "change_rmse": 6.321375370025635
+        },
+        "history_mae": 0.2171943634748459,
+        "single": {
+          "psnr": 34.69940185546875,
+          "gradient": 5.8270568100901,
+          "correlation": 0.7564180493354797,
+          "change_rmse": 6.320284843444824
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 34.109275817871094,
+          "gradient": 5.669080997418424,
+          "correlation": 0.7206658124923706,
+          "change_rmse": 6.191420555114746
+        },
+        "history_mae": 0.21497105062007904,
+        "single": {
+          "psnr": 34.11597442626953,
+          "gradient": 5.68284816582917,
+          "correlation": 0.7217427492141724,
+          "change_rmse": 6.183812618255615
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 33.73926544189453,
+          "gradient": 5.702285648235809,
+          "correlation": 0.7126286029815674,
+          "change_rmse": 6.5954909324646
+        },
+        "history_mae": 0.21494241058826447,
+        "single": {
+          "psnr": 33.731903076171875,
+          "gradient": 5.720656463657238,
+          "correlation": 0.7127396464347839,
+          "change_rmse": 6.592991352081299
+        }
+      },
+      {
+        "reset": false,
+        "fidelity": {
+          "psnr": 34.484859466552734,
+          "gradient": 5.828439755729441,
+          "correlation": 0.7458838820457458,
+          "change_rmse": 6.442372798919678
+        },
+        "history_mae": 0.2022096812725067,
+        "single": {
+          "psnr": 34.48624038696289,
+          "gradient": 5.875102934673073,
+          "correlation": 0.7475599050521851,
+          "change_rmse": 6.440488815307617
+        }
+      }
+    ]
+  }
+}

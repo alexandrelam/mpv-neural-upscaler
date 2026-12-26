@@ -11,3 +11,5 @@ The [MIT license](LICENSE) covers the original player, Movie 2×, Detail, Natura
 Movie 2× was trained using EfRLFN predictions as part of its supervision. See [the experimental notes](Lab/Results.md) for the architecture, datasets and paper citation. No training photographs, source clips, player binaries or Python environment are distributed.
 
 Natural and Vivid were trained separately on Windows wallpaper crops, generated geometry and luma patches from the first UHD frames of Crowd Run, Ducks Take Off and In To Tree. Old Town Cross and Park Joy were used for testing. These SVT Multi Format test sequences are available through the [Xiph video test media collection](https://media.xiph.org/video/derf/). See [training notes and scores](Lab/Enhancement.md).
+
+Temporal 2× and its locally trained weights are also covered by the [MIT license](LICENSE). Training used the same three SVT training clips (six frames each), wallpaper crops and generated geometry. The pan crops use the credited Tears of Steel images above with simulated horizontal shifts, encoding, reconstruction and amplified pixel differences. See the [temporal experiment](Lab/Temporal.md).

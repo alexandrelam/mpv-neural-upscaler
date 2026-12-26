@@ -32,7 +32,12 @@ mp.register_event("playback-restart",function()
     if started then return end
     started=mp.get_time()
     timer=mp.add_periodic_timer(0.25,update)
-    if tag:match('modern%-keys$') then
+    if tag:match('temporal%-keys$') then
+        local keys={'Ctrl+t','Ctrl+u','Ctrl+u','Ctrl+t','Ctrl+d','Ctrl+t','Ctrl+i','Ctrl+t','Ctrl+d'}
+        for i,k in ipairs(keys) do
+            mp.add_timeout(i,function() mp.commandv('keypress',k) end)
+        end
+    elseif tag:match('modern%-keys$') then
         local keys={'Ctrl+u','Ctrl+u','Ctrl+d','Ctrl+d','Ctrl+d','Ctrl+m','Ctrl+d','Ctrl+m','Ctrl+i'}
         for i,k in ipairs(keys) do
             mp.add_timeout(i,function() mp.commandv('keypress',k) end)
@@ -54,6 +59,11 @@ mp.register_event("playback-restart",function()
             mp.commandv('screenshot-to-file',path,'window')
             index=index+1
             if index>=frames then mp.commandv('quit') return end
+            if tag:match('temporal%-seek$') and index<=2 then
+                mp.commandv('seek',tostring((index==1 and 3 or 1)/24),'absolute+exact')
+                mp.add_timeout(0.65,capture)
+                return
+            end
             mp.commandv('frame-step')
             mp.add_timeout(0.25,capture)
         end

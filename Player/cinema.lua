@@ -7,6 +7,7 @@ local modern={'vivid','crisp','natural'}
 local classic={'movie','detail'}
 local family,index=modern,1
 local dir=path:match('^(.*[/\\])') or ''
+local temporal=path==dir..'temporal.glsl'
 local names={movie='Movie 2x',detail='Movie 2x Detail',natural='Natural',vivid='Vivid',crisp='Crisp'}
 for _,modes in ipairs({modern,classic}) do
     for i,name in ipairs(modes) do
@@ -14,11 +15,12 @@ for _,modes in ipairs({modern,classic}) do
     end
 end
 local function label()
-    return names[family[index]]
+    return temporal and 'Temporal 2x' or names[family[index]]
 end
 local function apply(on)
     enabled=on
-    mp.set_property_native("glsl-shaders",on and {dir..family[index]..'.glsl'} or {})
+    local shader=temporal and 'temporal' or family[index]
+    mp.set_property_native("glsl-shaders",on and {dir..shader..'.glsl'} or {})
 end
 local function status()
     local passes=(mp.get_property_native('vo-passes') or {}).fresh or {}
@@ -45,6 +47,16 @@ end
 mp.register_event('start-file',function() manual=false end)
 mp.register_event('file-loaded',automatic)
 mp.register_event('video-reconfig',automatic)
+mp.add_key_binding('Ctrl+t','toggle-temporal',function()
+    if not temporal and (mp.get_property_number('width',0)>1920 or mp.get_property_number('height',0)>1080) then
+        mp.osd_message('Temporal supports up to 1920 x 1080 input',2)
+        return
+    end
+    manual=true
+    temporal=not temporal
+    apply(true)
+    mp.osd_message(label(),2)
+end)
 mp.add_key_binding('Ctrl+u','toggle-upscale',function()
     manual=true
     apply(not enabled)
@@ -52,12 +64,14 @@ mp.add_key_binding('Ctrl+u','toggle-upscale',function()
 end)
 mp.add_key_binding('Ctrl+d','toggle-detail',function()
     manual=true
+    temporal=false
     index=index % #family + 1
     apply(true)
     mp.osd_message(label(),2)
 end)
 mp.add_key_binding('Ctrl+m','toggle-model',function()
     manual=true
+    temporal=false
     family=(family==modern) and classic or modern
     index=1
     apply(true)

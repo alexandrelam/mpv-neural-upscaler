@@ -23,29 +23,38 @@ input{width:100%;accent-color:#99dfce;margin:13px 0}a{color:#99dfce}footer{color
 @media(max-width:620px){body{padding:18px 10px}.pair{gap:6px}select{font-size:13px;padding:8px 2px}label{gap:3px}#swap{display:none}}
 </style>
 <header><div><small>RX 6700 XT &nbsp; / &nbsp; 1080p to UHD</small><h1>Compare the film frames</h1></div><button id="zoom">Zoom 2×</button></header>
-<p>Drag the divider to compare the decoded 1080p input with the upscaled result. Each input pixel fills a 2 × 2 square so the views line up. Choose <strong>4K reference</strong> to see the source before compression and downscaling.</p>
+<p id="intro">Drag the divider to compare the decoded 1080p input with the upscaled result. Each input pixel fills a 2 × 2 square so the views line up. Choose <strong>4K reference</strong> to see the source before compression and downscaling.</p>
+<div class="sub"><a id="switch" href="Compare.html?motion">Compare temporal reconstruction →</a></div>
 <nav id="scenes" aria-label="Scenes"></nav>
 <div class="pair"><label><b id="leftLabel">Before</b><select aria-label="Left image" id="left"></select></label><button id="swap">Swap sides</button><label><select aria-label="Right image" id="right"></select><b id="rightLabel">After</b></label></div>
 <div id="box"><img id="b" alt="Right comparison"><div id="front"><img id="a" alt="Left comparison"></div><div id="line"></div></div>
 <input aria-label="Image split" id="split" type="range" min="0" max="100" value="50">
 <div class="sub"><button id="onlyLeft">Show left</button><button id="reset">Center divider</button><button id="onlyRight">Show right</button></div>
-<footer>Source stills from <a href="https://mango.blender.org/production/first-original-footage-frames-in-4k/">Tears of Steel</a> © Blender Foundation / mango.blender.org, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Center-cropped, reduced to 1080p and H.264 encoded at QP 26. The reference skips this processing. EfRLFN used full-frame FP16 inference. The other upscalers are mpv window captures. Browser scaling can soften differences.</footer>
+<footer>Source stills from <a href="https://mango.blender.org/production/first-original-footage-frames-in-4k/">Tears of Steel</a> © Blender Foundation / mango.blender.org, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. <span id="protocol">Center-cropped, reduced to 1080p and H.264 encoded at QP 26. The reference skips this processing. EfRLFN used full-frame FP16 inference. The other upscalers are mpv window captures.</span> Browser scaling can soften differences.</footer>
 <script>
 const $=id=>document.getElementById(id),l=$('left'),r=$('right'),box=$('box'),split=$('split')
-let scene=4,zoomed=false
-const modes={lr:'1080p input',vivid:'Vivid',crisp:'Crisp',natural:'Natural',lanczos:'Lanczos',movie:'Movie 2× (v1)',detail:'Movie 2× Detail',ef:'EfRLFN',bicubic:'Bicubic',fs8:'FSRCNNX 8',fs16:'FSRCNNX 16',ref:'4K reference'}
+const motion=location.search==='?motion'
+let scene=motion?0:4,zoomed=false
+const modes=motion?{control:'History off',temporal:'Temporal',vivid:'Vivid',natural:'Natural',lr:'1080p input',ref:'4K reference',difference:'Change ×16'}:{lr:'1080p input',vivid:'Vivid',crisp:'Crisp',natural:'Natural',lanczos:'Lanczos',movie:'Movie 2× (v1)',detail:'Movie 2× Detail',ef:'EfRLFN',bicubic:'Bicubic',fs8:'FSRCNNX 8',fs16:'FSRCNNX 16',ref:'4K reference'}
+if(motion){
+  document.querySelector('h1').textContent='What the previous frame adds'
+  $('intro').textContent='Compare the same network with and without the previous frame. Each crop is the fourth frame of a simulated pan. Choose Change ×16 to see where history brightened or darkened pixels. Gray marks no change.'
+  $('switch').href='Compare.html'
+  $('switch').textContent='← Compare the original stills'
+  $('protocol').textContent='Each UHD image moves three pixels per frame before Lanczos downscaling to 1080p and H.264 encoding at QP 22. Outputs are mpv captures. The 1080p input uses pixel repetition for alignment.'
+}
 for(const s of [l,r])for(const [v,t] of Object.entries(modes))s.add(new Option(t,v))
-l.value='lr'
-r.value='vivid'
+l.value=motion?'control':'lr'
+r.value=motion?'temporal':'vivid'
 function show(){
   for(const [side,mode,other,img] of [['left',l.value,r.value,$('a')],['right',r.value,l.value,$('b')]]){
     $(side+'Label').textContent=mode==='lr'?'Before':mode==='ref'?'Source':other==='lr'?'After':side==='left'?'A':'B'
-    img.src='crops/'+mode+'-'+scene+'.png'
+    img.src='crops/'+(motion?'pan-':'')+mode+'-'+scene+'.png'
     img.alt=modes[mode]
   }
   Array.from($('scenes').children).forEach((el,i)=>el.setAttribute('aria-pressed',i===scene))
 }
-;['Goggles','Workshop','Portrait','Costume','Canal'].forEach((t,i)=>{
+;(motion?['Canal','Portrait','Goggles']:['Goggles','Workshop','Portrait','Costume','Canal']).forEach((t,i)=>{
   const el=document.createElement('button')
   el.textContent=t
   el.onclick=()=>{scene=i;show()}

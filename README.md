@@ -13,6 +13,7 @@ Real-time 2× neural video upscaling for mpv on Windows. The shaders run directl
 | Key | Action |
 |---|---|
 | Ctrl+U | Switch between the selected neural mode and Lanczos |
+| Ctrl+T | Toggle experimental Temporal 2× and the previously selected model |
 | Ctrl+D | Cycle Vivid → Crisp → Natural → Vivid, enabling neural upscaling |
 | Ctrl+M | Switch between the new and original models. In the original set, Ctrl+D toggles Movie 2× and Detail |
 | Ctrl+I | Show the active mode, window size, average GPU pass time and dropped frames |
@@ -20,15 +21,19 @@ Real-time 2× neural video upscaling for mpv on Windows. The shaders run directl
 
 Start with **Vivid**, the default. It predicts stronger fine texture, which can include details absent from the source. Try **Crisp** for extra sharpening on soft transfers. It can exaggerate compression, halos and shimmer. Choose **Natural** for a more faithful rendition, especially on faces, grain or busy camera pans.
 
+**Temporal 2×** uses motion estimates to combine the current frame with its predecessor. It adds a small amount of detail on controlled camera pans. Gains on the two real sequences were very small. Vivid looks sharper, while Natural measured higher fidelity overall. Press **Ctrl+T** to compare in motion. Ctrl+D and Ctrl+M leave temporal mode. [Measurements and limitations](Lab/Temporal.md).
+
 Try **Ctrl+U** on a paused face or a building with fine lines. Resume playback to check motion. If the drop counter keeps rising, press **Ctrl+M** for the lighter original shader or **Ctrl+U** for Lanczos. Close this instance and launch mpv normally to return to your usual settings.
 
 The launcher uses Scoop mpv if installed, with a fallback to mpv.exe on PATH. It ignores user configuration and auto-loaded scripts, uses Vulkan with software video decoding, and keeps its shader cache under Player. It does not change file associations, edit mpv.conf or require Python, VapourSynth or an extra installation. Custom key bindings and resume history from your normal profile are deliberately excluded.
 
 ## Where it works
 
-The target is 1080p SDR YUV film at 23.976 or 24 FPS on a UHD screen. The shader requires more than 1.3× enlargement on both axes. It predicts 2× brightness detail and leaves chroma scaling to mpv. It uses one frame at a time, so test fine moving textures for shimmer. The launcher defaults to ordinary scaling for detected PQ/HLG, video above 30.1 FPS or dimensions above 1920×1080. Manual overrides are possible. Ctrl+I shows whether a shader pass is actually running.
+The target is 1080p SDR YUV film at 23.976 or 24 FPS on a UHD screen. The shader requires more than 1.3× enlargement on both axes. It predicts 2× brightness detail and leaves chroma scaling to mpv. Only Temporal uses frame history. Test fine moving textures for shimmer. The launcher defaults to ordinary scaling for detected PQ/HLG, video above 30.1 FPS or dimensions above 1920×1080. Manual overrides are possible. Ctrl+I shows whether a shader pass is actually running.
 
 **Open [Compare.html](Compare.html)** locally in a browser for a before-and-after view of five film stills. The left side starts with the decoded **1080p input**, shown with each pixel repeated 2× in each direction. The right starts with **Vivid**. Choose **4K reference** to see the source before downscaling and compression, or **Lanczos** to see the launcher's standard scaling. [Comparison.png](Comparison.png) gives a quick overview. Keep the crops folder beside the HTML file.
+
+Choose **Compare temporal reconstruction** in the viewer to inspect three simulated pans. **History off** uses the same network with the previous frame disabled. **Change ×16** exaggerates the difference to make small changes visible.
 
 ## What the measurements support
 
