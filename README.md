@@ -11,12 +11,14 @@ Real-time 1× compression cleanup and 2× neural video upscaling for mpv on Wind
 **Drag a movie onto a launcher.** mpv starts full screen. You can also double-click a launcher, drop a video into the window and press **F**. Keep the launcher beside the **Player** folder. Those are the only two items needed for playback.
 
 - **Restore 1x.cmd** starts with neural compression cleanup at the input resolution. Try this first on heavily compressed H.264. On a larger screen, ordinary mpv scaling follows cleanup.
+- **Recurrent 1x.cmd** starts an experimental version that estimates local compression damage and uses previous restored frames. This launcher alone uses immediate Vulkan presentation, which may tear. For normal display synchronization, open **Restore 1x.cmd** and press **Ctrl+G**. Restore 1× remains the recommendation for films. [Compare models](Restore.html) · [Experiment](Lab/Recurrent.md)
 - **Watch in 4K.cmd** starts with Vivid 2× for neural upscaling.
 
 | Key | Action |
 |---|---|
 | Ctrl+U | Bypass the current shader or turn it back on. Use this for before and after |
-| Ctrl+R | Switch between Restore 1× and the selected upscaler |
+| Ctrl+R | Switch between the selected 1× mode and the selected upscaler |
+| Ctrl+G | Enter Recurrent 1× or switch between Recurrent and Restore 1× |
 | Ctrl+T | Toggle experimental Temporal 2× and the previously selected model |
 | Ctrl+D | Cycle Vivid → Crisp → Natural → Vivid, enabling neural upscaling |
 | Ctrl+M | Switch between the new and original models. In the original set, Ctrl+D toggles Movie 2× and Detail |
@@ -35,7 +37,7 @@ The launcher uses Scoop mpv if installed, with a fallback to mpv.exe on PATH. It
 
 ## Where it works
 
-The target is 1080p SDR YUV film at 23.976 or 24 FPS. The 2× shaders require more than 1.3× enlargement on both axes. They predict 2× brightness detail and leave chroma scaling to mpv. Only Temporal uses frame history. Test fine moving textures for shimmer. The launchers default to ordinary scaling for detected PQ/HLG, video above 30.1 FPS or dimensions above 1920×1080. Ctrl+I shows whether a shader pass is actually running.
+The target is 1080p SDR YUV film at 23.976 or 24 FPS. The 2× shaders require more than 1.3× enlargement on both axes. They predict 2× brightness detail and leave chroma scaling to mpv. Temporal 2× and Recurrent 1× use frame history. Test fine moving textures for shimmer and trailing edges. The launchers default to ordinary scaling for detected PQ/HLG, video above 30.1 FPS or dimensions above 1920×1080. Ctrl+I shows whether a shader pass is actually running.
 
 **Open [Compare.html](Compare.html)** locally in a browser for a before-and-after view of five film stills. The left side starts with the decoded **1080p input**, shown with each pixel repeated 2× in each direction. The right starts with **Vivid**. Choose **4K reference** to see the source before downscaling and compression, or **Lanczos** to see the launcher's standard scaling. [Comparison.png](Comparison.png) gives a quick overview. Keep the crops folder beside the HTML file.
 

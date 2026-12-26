@@ -14,7 +14,8 @@ def encode(name,qp,n,kernel='lanczos'):
 
 def motion(cur,prev):
     # Approximate the shader on the 12-pixel grid. Only interior blocks are sampled.
-    y,x = np.mgrid[18:1080-12:12,18:1920-12:12]
+    h,w=cur.shape
+    y,x = np.mgrid[18:h-12:12,18:w-12:12]
     y,x = y.flatten()[:,None],x.flatten()[:,None]
     sy,sx = np.mgrid[-1:2,-1:2]
     sy,sx = sy.flatten(),sx.flatten()

@@ -8,9 +8,8 @@ from restore1x import ff, load
 from paths import work
 
 
-def video_data():
+def sequences():
     rng = np.random.default_rng(1081)
-    parts = []
     for j in range(18):
         x,y = rng.integers([0,0],[600,208])*2
         opts = f'-ss {j*3+1} -i restore-train.mkv -frames:v 64 -vf crop=720:384:{x}:{y} -pix_fmt yuv420p -f rawvideo'
@@ -21,11 +20,18 @@ def video_data():
                      if (crf+j)%5==0 else 'libx264 -preset medium -threads 5 -f h264')
             enc = ff(f'-f rawvideo -s 720x384 -pix_fmt yuv420p -r 24 -i - -crf {crf} -c:v {codec}',data)
             low = np.frombuffer(ff('-i - -vf format=yuv420p,extractplanes=y -f rawvideo',enc),np.uint8).reshape(ref.shape)
-            f,y0,x0 = rng.integers([0,0,0],[64,337,673],(1600,3)).T
-            def sample(a):
-                return np.lib.stride_tricks.sliding_window_view(a,(48,48),axis=(1,2))[f,y0,x0]
-            parts.append(np.stack([sample(ref),sample(low)],1))
-        print('training clip',j+1,flush=True)
+            coords = rng.integers([0,0,0],[64,337,673],(1600,3)).T
+            yield j,crf,ref,low,coords
+
+
+def video_data():
+    parts = []
+    for j,crf,ref,low,(f,y0,x0) in sequences():
+        def sample(a):
+            return np.lib.stride_tricks.sliding_window_view(a,(48,48),axis=(1,2))[f,y0,x0]
+        parts.append(np.stack([sample(ref),sample(low)],1))
+        if crf>=33:
+            print('training clip',j+1,flush=True)
     result = torch.from_numpy(np.concatenate(parts))
     torch.save(result,work/'clean-film.pt')
     return result

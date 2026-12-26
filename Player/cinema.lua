@@ -8,7 +8,8 @@ local classic={'movie','detail'}
 local family,index=modern,1
 local dir=path:match('^(.*[/\\])') or ''
 local temporal=path==dir..'temporal.glsl'
-local restore=path==dir..'restore1x.glsl'
+local recurrent=path==dir..'recurrent.glsl'
+local restore=recurrent or path==dir..'restore1x.glsl'
 local names={movie='Movie 2x',detail='Movie 2x Detail',natural='Natural',vivid='Vivid',crisp='Crisp'}
 for _,modes in ipairs({modern,classic}) do
     for i,name in ipairs(modes) do
@@ -16,11 +17,11 @@ for _,modes in ipairs({modern,classic}) do
     end
 end
 local function label()
-    return restore and 'Restore 1x' or temporal and 'Temporal 2x' or names[family[index]]
+    return restore and (recurrent and 'Recurrent 1x' or 'Restore 1x') or temporal and 'Temporal 2x' or names[family[index]]
 end
 local function apply(on)
     enabled=on
-    local shader=restore and 'restore1x' or temporal and 'temporal' or family[index]
+    local shader=restore and (recurrent and 'recurrent' or 'restore1x') or temporal and 'temporal' or family[index]
     mp.set_property_native("glsl-shaders",on and {dir..shader..'.glsl'} or {})
 end
 local function status()
@@ -28,7 +29,7 @@ local function status()
     local active=false
     local ms=0
     for _,p in ipairs(passes) do
-        if p.desc:find('aggregation') or p.desc:find('Movie 2x') or p.desc:find('Restore 1x native output') then active=true end
+        if p.desc:find('aggregation') or p.desc:find('Movie 2x') or p.desc:find('Restore 1x native output') or p.desc:find('Recurrent 1x native output') then active=true end
         ms=ms+p.avg/1e6
     end
     local mode=active and label() or (enabled and (restore and 'Restore inactive' or 'Waiting for upscale') or 'Standard scaling')
@@ -58,6 +59,17 @@ end
 mp.register_event('start-file',function() manual=false end)
 mp.register_event('file-loaded',automatic)
 mp.register_event('video-reconfig',automatic)
+mp.add_key_binding('Ctrl+g','toggle-recurrent',function()
+    if not supported() then
+        mp.osd_message('Recurrent needs even-sized SDR video up to 1920 x 1080',2)
+        return
+    end
+    manual=true
+    recurrent=not (restore and recurrent)
+    restore=true
+    apply(true)
+    mp.osd_message(label(),2)
+end)
 mp.add_key_binding('Ctrl+r','toggle-restore',function()
     if not restore and not supported() then
         mp.osd_message('Restore needs even-sized SDR video up to 1920 x 1080',2)

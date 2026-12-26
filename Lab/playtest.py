@@ -12,9 +12,10 @@ def resize(width,height):
         raise RuntimeError('Could not resize benchmark window')
 hwnd=u.CreateWindowExW(0,'STATIC','SR benchmark',0x80000000,0,0,3840,2160,None,None,None,None)
 assert hwnd
-def test(name,source,tag,shot=False,extra=(),targets=None):
+def test(name,source,tag,shot=False,extra=(),targets=None,preroll=0):
     env=dict(os.environ,SR_TAG=str(work/tag))
     if targets is not None: env['SR_TARGETS']=json.dumps(targets)
+    if preroll: env['SR_PREROLL']=str(preroll)
     opt=['--no-config','--load-scripts=no','--no-resume-playback','--no-save-position-on-quit','--no-osc',
          '--no-osd-bar','--osd-level=0','--no-border','--focus-on=never','--vo=gpu-next','--gpu-api=vulkan',
          '--hwdec=auto','--scale=lanczos','--cscale=ewa_lanczos','--dscale=mitchell',

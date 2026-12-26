@@ -1,0 +1,381 @@
+{
+  "stats": [
+    {
+      "active": true,
+      "hwdec-current": "no",
+      "osd-width": 1920,
+      "osd-height": 1080,
+      "estimated-frame-number": 0,
+      "container-fps": 24,
+      "shader": "recurrent.glsl",
+      "elapsed": 0.253814,
+      "pts": 0,
+      "avg_gpu_ms": 2.4542,
+      "frame-drop-count": 0,
+      "decoder-frame-drop-count": 0,
+      "passes": 32
+    },
+    {
+      "active": true,
+      "hwdec-current": "no",
+      "osd-width": 1920,
+      "osd-height": 1080,
+      "estimated-frame-number": 0,
+      "container-fps": 24,
+      "shader": "recurrent.glsl",
+      "elapsed": 0.510472,
+      "pts": 0,
+      "avg_gpu_ms": 2.4542,
+      "frame-drop-count": 0,
+      "decoder-frame-drop-count": 0,
+      "passes": 32
+    },
+    {
+      "active": true,
+      "hwdec-current": "no",
+      "osd-width": 1920,
+      "osd-height": 1080,
+      "estimated-frame-number": 0,
+      "container-fps": 24,
+      "shader": "recurrent.glsl",
+      "capture": 1,
+      "elapsed": 0.550266,
+      "pts": 0,
+      "avg_gpu_ms": 2.4542,
+      "frame-drop-count": 0,
+      "decoder-frame-drop-count": 0,
+      "passes": 32
+    },
+    {
+      "active": true,
+      "hwdec-current": "no",
+      "osd-width": 1920,
+      "osd-height": 1080,
+      "estimated-frame-number": 3,
+      "container-fps": 24,
+      "shader": "recurrent.glsl",
+      "elapsed": 0.768886,
+      "pts": 0.125,
+      "avg_gpu_ms": 4.498603,
+      "frame-drop-count": 0,
+      "decoder-frame-drop-count": 0,
+      "passes": 32
+    },
+    {
+      "active": true,
+      "hwdec-current": "no",
+      "osd-width": 1920,
+      "osd-height": 1080,
+      "estimated-frame-number": 3,
+      "container-fps": 24,
+      "shader": "recurrent.glsl",
+      "elapsed": 1.024955,
+      "pts": 0.125,
+      "avg_gpu_ms": 4.498603,
+      "frame-drop-count": 0,
+      "decoder-frame-drop-count": 0,
+      "passes": 32
+    },
+    {
+      "active": true,
+      "hwdec-current": "no",
+      "osd-width": 1920,
+      "osd-height": 1080,
+      "estimated-frame-number": 3,
+      "container-fps": 24,
+      "shader": "recurrent.glsl",
+      "elapsed": 1.277459,
+      "pts": 0.125,
+      "avg_gpu_ms": 4.498603,
+      "frame-drop-count": 0,
+      "decoder-frame-drop-count": 0,
+      "passes": 32
+    },
+    {
+      "active": true,
+      "hwdec-current": "no",
+      "osd-width": 1920,
+      "osd-height": 1080,
+      "estimated-frame-number": 3,
+      "container-fps": 24,
+      "shader": "recurrent.glsl",
+      "capture": 2,
+      "elapsed": 1.289288,
+      "pts": 0.125,
+      "avg_gpu_ms": 4.498603,
+      "frame-drop-count": 0,
+      "decoder-frame-drop-count": 0,
+      "passes": 32
+    },
+    {
+      "active": true,
+      "hwdec-current": "no",
+      "osd-width": 1920,
+      "osd-height": 1080,
+      "estimated-frame-number": 1,
+      "container-fps": 24,
+      "shader": "recurrent.glsl",
+      "elapsed": 1.539466,
+      "pts": 0.041667,
+      "avg_gpu_ms": 6.040616,
+      "frame-drop-count": 0,
+      "decoder-frame-drop-count": 0,
+      "passes": 32
+    },
+    {
+      "active": true,
+      "hwdec-current": "no",
+      "osd-width": 1920,
+      "osd-height": 1080,
+      "estimated-frame-number": 1,
+      "container-fps": 24,
+      "shader": "recurrent.glsl",
+      "elapsed": 1.793505,
+      "pts": 0.041667,
+      "avg_gpu_ms": 6.040616,
+      "frame-drop-count": 0,
+      "decoder-frame-drop-count": 0,
+      "passes": 32
+    },
+    {
+      "active": true,
+      "hwdec-current": "no",
+      "osd-width": 1920,
+      "osd-height": 1080,
+      "estimated-frame-number": 1,
+      "container-fps": 24,
+      "shader": "recurrent.glsl",
+      "capture": 3,
+      "elapsed": 2.031393,
+      "pts": 0.041667,
+      "avg_gpu_ms": 6.040616,
+      "frame-drop-count": 0,
+      "decoder-frame-drop-count": 0,
+      "passes": 32
+    },
+    {
+      "active": true,
+      "hwdec-current": "no",
+      "osd-width": 1920,
+      "osd-height": 1080,
+      "estimated-frame-number": 2,
+      "container-fps": 24,
+      "shader": "recurrent.glsl",
+      "elapsed": 2.122014,
+      "pts": 0.083333,
+      "avg_gpu_ms": 6.040616,
+      "frame-drop-count": 0,
+      "decoder-frame-drop-count": 0,
+      "passes": 32
+    },
+    {
+      "active": true,
+      "hwdec-current": "no",
+      "osd-width": 1920,
+      "osd-height": 1080,
+      "estimated-frame-number": 2,
+      "container-fps": 24,
+      "shader": "recurrent.glsl",
+      "capture": 4,
+      "elapsed": 2.380383,
+      "pts": 0.083333,
+      "avg_gpu_ms": 6.672436,
+      "frame-drop-count": 0,
+      "decoder-frame-drop-count": 0,
+      "passes": 32
+    },
+    {
+      "active": true,
+      "hwdec-current": "no",
+      "osd-width": 1920,
+      "osd-height": 1080,
+      "estimated-frame-number": 2,
+      "container-fps": 24,
+      "shader": "recurrent.glsl",
+      "elapsed": 2.469366,
+      "pts": 0.083333,
+      "avg_gpu_ms": 6.672436,
+      "frame-drop-count": 0,
+      "decoder-frame-drop-count": 0,
+      "passes": 32
+    },
+    {
+      "active": true,
+      "hwdec-current": "no",
+      "osd-width": 1920,
+      "osd-height": 1080,
+      "estimated-frame-number": 2,
+      "container-fps": 24,
+      "shader": "recurrent.glsl",
+      "elapsed": 2.469712,
+      "pts": 0.083333,
+      "avg_gpu_ms": 6.672436,
+      "frame-drop-count": 0,
+      "decoder-frame-drop-count": 0,
+      "passes": 32
+    }
+  ],
+  "passes": [
+    {
+      "desc": "Recurrent 1x scene check",
+      "avg_ms": 0.048462,
+      "peak_ms": 0.09104
+    },
+    {
+      "desc": "Recurrent 1x read history",
+      "avg_ms": 0.147445,
+      "peak_ms": 0.25264
+    },
+    {
+      "desc": "Recurrent 1x block motion",
+      "avg_ms": 2.260268,
+      "peak_ms": 2.97476
+    },
+    {
+      "desc": "Recurrent 1x align",
+      "avg_ms": 0.128948,
+      "peak_ms": 0.16648
+    },
+    {
+      "desc": "Recurrent 1x pack r",
+      "avg_ms": 0.058874,
+      "peak_ms": 0.07372
+    },
+    {
+      "desc": "Recurrent 1x pack g",
+      "avg_ms": 0.055348,
+      "peak_ms": 0.0688
+    },
+    {
+      "desc": "Recurrent 1x pack b",
+      "avg_ms": 0.055897,
+      "peak_ms": 0.0706
+    },
+    {
+      "desc": "Recurrent 1x layer 1 group 1",
+      "avg_ms": 0.188457,
+      "peak_ms": 0.24484
+    },
+    {
+      "desc": "Recurrent 1x layer 1 group 2",
+      "avg_ms": 0.179085,
+      "peak_ms": 0.23252
+    },
+    {
+      "desc": "Recurrent 1x layer 1 group 3",
+      "avg_ms": 0.179554,
+      "peak_ms": 0.23296
+    },
+    {
+      "desc": "Recurrent 1x layer 1 group 4",
+      "avg_ms": 0.179794,
+      "peak_ms": 0.23372
+    },
+    {
+      "desc": "Recurrent 1x layer 2 group 1",
+      "avg_ms": 0.246977,
+      "peak_ms": 0.32112
+    },
+    {
+      "desc": "Recurrent 1x layer 2 group 2",
+      "avg_ms": 0.236782,
+      "peak_ms": 0.30692
+    },
+    {
+      "desc": "Recurrent 1x layer 2 group 3",
+      "avg_ms": 0.236971,
+      "peak_ms": 0.30676
+    },
+    {
+      "desc": "Recurrent 1x layer 2 group 4",
+      "avg_ms": 0.239937,
+      "peak_ms": 0.3072
+    },
+    {
+      "desc": "Recurrent 1x layer 3 group 1",
+      "avg_ms": 0.248605,
+      "peak_ms": 0.31948
+    },
+    {
+      "desc": "Recurrent 1x layer 3 group 2",
+      "avg_ms": 0.23644,
+      "peak_ms": 0.3074
+    },
+    {
+      "desc": "Recurrent 1x layer 3 group 3",
+      "avg_ms": 0.237022,
+      "peak_ms": 0.3114
+    },
+    {
+      "desc": "Recurrent 1x layer 3 group 4",
+      "avg_ms": 0.235628,
+      "peak_ms": 0.30576
+    },
+    {
+      "desc": "Recurrent 1x layer 4 group 1",
+      "avg_ms": 0.237605,
+      "peak_ms": 0.31936
+    },
+    {
+      "desc": "Recurrent 1x layer 4 group 2",
+      "avg_ms": 0.159262,
+      "peak_ms": 0.30532
+    },
+    {
+      "desc": "Recurrent 1x layer 4 group 3",
+      "avg_ms": 0.111034,
+      "peak_ms": 0.30676
+    },
+    {
+      "desc": "Recurrent 1x layer 4 group 4",
+      "avg_ms": 0.085902,
+      "peak_ms": 0.13208
+    },
+    {
+      "desc": "Recurrent 1x layer 5 group 1",
+      "avg_ms": 0.082297,
+      "peak_ms": 0.09004
+    },
+    {
+      "desc": "Recurrent 1x layer 5 group 2",
+      "avg_ms": 0.079028,
+      "peak_ms": 0.08616
+    },
+    {
+      "desc": "Recurrent 1x layer 5 group 3",
+      "avg_ms": 0.079074,
+      "peak_ms": 0.08632
+    },
+    {
+      "desc": "Recurrent 1x layer 5 group 4",
+      "avg_ms": 0.079022,
+      "peak_ms": 0.08604
+    },
+    {
+      "desc": "Recurrent 1x layer 6 group 1",
+      "avg_ms": 0.081662,
+      "peak_ms": 0.08916
+    },
+    {
+      "desc": "Recurrent 1x layer 6 group 2",
+      "avg_ms": 0.063714,
+      "peak_ms": 0.06928
+    },
+    {
+      "desc": "Recurrent 1x update memory",
+      "avg_ms": 0.099222,
+      "peak_ms": 0.11372
+    },
+    {
+      "desc": "Recurrent 1x native output",
+      "avg_ms": 0.04268,
+      "peak_ms": 0.04532
+    },
+    {
+      "desc": "bicubic x2, color decoding",
+      "avg_ms": 0.07144,
+      "peak_ms": 0.07144
+    }
+  ],
+  "wall_seconds": 3.2025343000022986
+}

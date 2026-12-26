@@ -29,12 +29,13 @@ input{width:100%;accent-color:#99dfce;margin:13px 0}
 </style>
 <small>RESTORE 1× &nbsp; / &nbsp; 1920 × 1080</small>
 <header><h1>Compression cleanup</h1><button id="zoom">Zoom in</button></header>
-<p>Drag across the same paused frame. The left side shows the untreated encode. The right side starts with Restore 1×.</p>
+<p>Drag across a paused frame to compare treatments. Switch the left side to Restore 1× to isolate how much the new model changes.</p>
 <nav id="scenes" aria-label="Scenes"></nav>
 <section>
-<label>Input <select id="rate"><option value="750">H.264 · 0.76 Mbps</option><option value="1400">H.264 · 1.41 Mbps</option></select></label>
+<label>Rate <select id="rate"><option value="750">H.264 · 0.76 Mbps</option><option value="1400">H.264 · 1.41 Mbps</option></select></label>
+<label>Left <select id="base"><option value="input">Untreated</option><option value="restore">Restore 1×</option><option value="recurrent">Recurrent 1×</option></select></label>
 <span id="pos"></span>
-<label>Compare with <select id="mode"><option value="restore">Restore 1×</option><option value="ref">Source before re-encode</option><option value="deblock">FFmpeg deblock</option><option value="diff">Change ×12</option></select></label>
+<label>Right <select id="mode"><option value="recurrent">Recurrent 1×</option><option value="restore">Restore 1×</option><option value="ref">Source before re-encode</option><option value="deblock">FFmpeg deblock</option><option value="diff">Restore change ×12</option><option value="delta">Model difference ×24</option></select></label>
 </section>
 <div id="stage"><img id="after" alt="Processed frame"><div id="front"><img id="before" alt="Untreated H.264 frame"></div><div id="line"></div></div>
 <input id="split" type="range" min="0" max="100" value="50" aria-label="Image split">
@@ -48,11 +49,19 @@ const stage=$('stage'),rate=$('rate'),mode=$('mode'),split=$('split')
 let index=0,zoom=false
 function show(){
   const prefix='crops/restore/'+index+'-'
-  $('before').src=prefix+rate.value+'-input.png'
+  $('before').src=prefix+rate.value+'-'+$('base').value+'.png'
+  $('left').textContent=$('before').alt=$('base').selectedOptions[0].text
   $('after').src=prefix+(mode.value==='ref'?'ref':rate.value+'-'+mode.value)+'.png'
   $('right').textContent=$('after').alt=mode.selectedOptions[0].text
   $('pos').textContent='00:'+scenes[index][1].toString().padStart(2,'0')+'  ·  640 × 360 crop'
-  $('note').textContent=({restore:'Look at edges, fine texture and flat backgrounds. Use Before and Restore 1× to flip between the full crops.',ref:'This is the VP8 source before the extra H.264 compression. It is the reference used to score the film scenes.',deblock:'A conventional weak deblocking filter applied to 8 × 8 blocks in mpv.',diff:'Amplified brightness correction only. Gray means unchanged. Lighter and darker areas show the direction of the correction, which can include display dithering.'})[mode.value]
+  $('note').textContent=({
+    recurrent:'Five frames of motion history precede each sample. Flip between the full crops with the buttons above. Check lettering, eyelids and thin lines.',
+    restore:'Restore 1× works from the current frame alone. Compare with the source to spot smoothing and lost texture.',
+    ref:'This is the VP8 source before the extra H.264 compression. It is the reference used to score the film scenes.',
+    deblock:'A conventional weak deblocking filter applied to 8 × 8 blocks in mpv.',
+    diff:'Restore 1× minus untreated, amplified 12×. Gray means unchanged. The difference can include display dithering.',
+    delta:'Recurrent 1× minus Restore 1×, amplified 24×. Gray means unchanged. A visible change can be an improvement or a new error.'
+  })[mode.value]
   Array.from($('scenes').children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)))
 }
 scenes.forEach(([name],i)=>{
@@ -79,7 +88,7 @@ $('zoom').onclick=()=>{
   for(const im of document.images) im.style.transform=zoom?'scale(2)':'none'
   $('zoom').textContent=zoom?'Fit crop':'Zoom in'
 }
-mode.onchange=rate.onchange=show
+mode.onchange=rate.onchange=$('base').onchange=show
 show()
 </script>
 </html>
